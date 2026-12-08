@@ -29,6 +29,7 @@
       home-manager
       keepassxc
       libreoffice
+      lmstudio
       nh
       nicotine-plus
       nvidia-container-toolkit
