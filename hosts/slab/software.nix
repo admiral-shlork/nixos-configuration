@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, pkgsUnstable, ... }:
 {
   services = {
     xserver.enable = true;
@@ -29,7 +29,7 @@
       home-manager
       keepassxc
       libreoffice
-      lmstudio
+      pkgsUnstable.lmstudio
       nh
       nicotine-plus
       nvidia-container-toolkit
