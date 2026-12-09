@@ -7,12 +7,12 @@
   programs.starship.enable = true;
   programs.starship.settings = {
     add_newline = true;
-    format = "[░▒▓](#1f6f78)$time[](bg:#c9a44a fg:#1f6f78)$os$shlvl$shell$username[@](fg:#11111b bg:#c9a44a)$hostname[:](fg:#11111b bg:#c9a44a)[$battery](fg:#11111b bg:#c9a44a)$jobs[](bg:#2a5f8f fg:#c9a44a)$directory[](bg:#2a9d8f fg:#2a5f8f)$container$docker_context$nix_shell[](bg:#35577a fg:#2a9d8f)$git_branch$git_commit$git_metrics$git_state$git_status[](bg:#d98a4a fg:#35577a)$nodejs$bun$rust$golang$php[](bg:#a05f28 fg:#d98a4a)$cmd_duration[](fg:#a05f28)\n$character";
+    format = "[░▒▓](#1f6f78)$time[](bg:#b84a32 fg:#1f6f78)$os$shlvl$shell$username[@](fg:#f8fafc bg:#b84a32)$hostname[:](fg:#f8fafc bg:#b84a32)[$battery](fg:#f8fafc bg:#b84a32)$jobs[](bg:#2a5f8f fg:#b84a32)$directory[](bg:#2a9d8f fg:#2a5f8f)$container$docker_context$nix_shell[](bg:#35577a fg:#2a9d8f)$git_branch$git_commit$git_metrics$git_state$git_status[](bg:#d98a4a fg:#35577a)$nodejs$bun$rust$golang$php[](bg:#a05f28 fg:#d98a4a)$cmd_duration[](fg:#a05f28)\n$character";
     shlvl = {
       disabled = false;
       symbol = "ﰬ";
       format = "[$symbol$shlvl ]($style)";
-      style = "bold fg:#11111b bg:#c9a44a";
+      style = "bold fg:#f8fafc bg:#b84a32";
     };
     shell = {
       disabled = false;
@@ -28,7 +28,7 @@
     };
     os = {
       disabled = false;
-      style = "bg:#c9a44a fg:#11111b";
+      style = "bg:#b84a32 fg:#f8fafc";
       format = "[ $symbol ]($style)";
       symbols = {
         Windows = "󰍲";
@@ -135,14 +135,14 @@
       format = "[$user]($style)";
       show_always = true;
       style_root = "bold fg:#f8fafc bg:#b84a32";
-      style_user = "bold fg:#11111b bg:#c9a44a";
+      style_user = "bold fg:#f8fafc bg:#b84a32";
       disabled = false;
     };
     hostname = {
       disabled = false;
       format = "[$ssh_symbol$hostname]($style)";
       ssh_only = false;
-      style = "bold fg:#11111b bg:#c9a44a";
+      style = "bold fg:#f8fafc bg:#b84a32";
       trim_at = ".";
     };
     jobs = {
@@ -151,7 +151,7 @@
       number_threshold = 2;
       format = "[ $symbol$number]($style)";
       symbol = "✦";
-      style = "bold fg:#11111b bg:#c9a44a";
+      style = "bold fg:#f8fafc bg:#b84a32";
       disabled = false;
     };
     git_branch = {
