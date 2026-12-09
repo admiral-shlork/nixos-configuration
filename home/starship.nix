@@ -1,25 +1,81 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-  programs.bash.enable = true;  
+  programs.bash.enable = true;
   # visit: https://gist.github.com/s-a-c/0e44dc7766922308924812d4c019b109
   # for Starship configuration in Nix
   programs.starship.enable = true;
   programs.starship.settings = {
     add_newline = true;
-    format = "$time$shlvl$shell$username[@](bright-white bold)$hostname[:](bright-white bold)$battery$container$docker_context$nix_shell$directory$sudo$git_branch$git_commit$git_metrics$git_state$git_status$jobs$cmd_duration$line_break$character";
+    format = "[░▒▓](#1f6f78)$time[](bg:#c9a44a fg:#1f6f78)$os$shlvl$shell$username[@](fg:#11111b bg:#c9a44a)$hostname[:](fg:#11111b bg:#c9a44a)[$battery](fg:#11111b bg:#c9a44a)$jobs[](bg:#2a5f8f fg:#c9a44a)$directory[](bg:#2a9d8f fg:#2a5f8f)$container$docker_context$nix_shell[](bg:#35577a fg:#2a9d8f)$git_branch$git_commit$git_metrics$git_state$git_status[](bg:#d98a4a fg:#35577a)$nodejs$bun$rust$golang$php[](bg:#a05f28 fg:#d98a4a)$cmd_duration[](fg:#a05f28)\n$character";
     shlvl = {
       disabled = false;
       symbol = "ﰬ";
-      style = "bright-red bold";
+      format = "[$symbol$shlvl ]($style)";
+      style = "bold fg:#11111b bg:#c9a44a";
     };
     shell = {
       disabled = false;
       format = "";
       bash_indicator = "(bright-white) ";
     };
+    time = {
+      disabled = false;
+      format = "[[ $time](fg:#f8fafc bg:#1f6f78)]($style)";
+      style = "bg:#1f6f78";
+      time_format = "%T";
+      utc_time_offset = "local";
+    };
+    os = {
+      disabled = false;
+      style = "bg:#c9a44a fg:#11111b";
+      format = "[ $symbol ]($style)";
+      symbols = {
+        Windows = "󰍲";
+        Ubuntu = "󰕈";
+        SUSE = "";
+        Raspbian = "󰐿";
+        Mint = "󰣭";
+        Macos = "󰀵";
+        Manjaro = "";
+        Linux = "󰌽";
+        Gentoo = "󰣨";
+        Fedora = "󰣛";
+        Alpine = "";
+        Amazon = "";
+        Android = "";
+        AOSC = "";
+        Arch = "󰣇";
+        Artix = "󰣇";
+        EndeavourOS = "";
+        CentOS = "";
+        Debian = "󰣚";
+        Redhat = "󱄛";
+        RedHatEnterprise = "󱄛";
+        Pop = "";
+        NixOS = "";
+      };
+    };
+    directory = {
+      disabled = false;
+      style = "fg:#f8fafc bg:#2a5f8f";
+      format = "[ $path]($style)[$read_only]($read_only_style)";
+      truncation_length = 0;
+      truncation_symbol = "…/";
+      truncate_to_repo = false;
+      read_only = " 🔒";
+      read_only_style = "bold fg:#f8fafc bg:#b84a32";
+      use_logical_path = true;
+      use_os_path_sep = true;
+      substitutions = {
+        Documents = "󰈙 ";
+        Downloads = " ";
+        Music = " ";
+        Pictures = " ";
+      };
+    };
     battery = {
-      format = "[$symbol$percentage]($style) ";
+      format = "[ $symbol$percentage]($style)";
       charging_symbol = " ";
       discharging_symbol = " ";
       empty_symbol = " ";
@@ -28,7 +84,7 @@
       disabled = false;
       display = [
         {
-          style = "red bold";
+          style = "bold fg:#f8fafc bg:#b84a32";
           threshold = 10;
         }
       ];
@@ -42,23 +98,23 @@
     };
     cmd_duration = {
       min_time = 2000;
-      format = "⏱ [$duration]($style) ";
-      style = "yellow bold";
+      format = "[[ ⏱ $duration](fg:#f8fafc bg:#a05f28)]($style)";
+      style = "bg:#a05f28";
       show_milliseconds = false;
       disabled = false;
       show_notifications = false;
       min_time_to_notify = 45000;
     };
     container = {
-      format = "[$symbol [$name]]($style) ";
+      format = "[ $symbol$name]($style)";
       symbol = "⬢";
-      style = "red bold dimmed";
+      style = "bold fg:#11111b bg:#2a9d8f";
       disabled = false;
     };
     docker_context = {
-      format = "[$symbol$context]($style) ";
-      style = "blue bold bg:0x06969A";
-      symbol = " ";
+      format = "[ $symbol$context]($style)";
+      style = "bold fg:#11111b bg:#2a9d8f";
+      symbol = "";
       only_with_files = true;
       disabled = false;
       detect_extensions = [];
@@ -69,95 +125,69 @@
       ];
       detect_folders = [];
     };
-    directory = {
-      disabled = false;
-      fish_style_pwd_dir_length = 0;
-      format = "[$path]($style)[$read_only]($read_only_style) ";
-      home_symbol = "~";
-      read_only = " 🔴";
-      read_only_style = "red";
-      repo_root_format = "[$before_root_path]($style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) ";
-      style = "bright-white bold bg:0xDA627D";
-      truncate_to_repo = false;
-      truncation_length = 8;
-      truncation_symbol = "…/";
-      use_logical_path = true;
-      use_os_path_sep = true;
-    };
-    line_break = {
+    nix_shell = {
+      format = "[ $symbol$state]($style)";
+      symbol = "";
+      style = "bold fg:#11111b bg:#2a9d8f";
       disabled = false;
     };
     username = {
       format = "[$user]($style)";
       show_always = true;
-      style_root = "red bold bg:0x9A348E";
-      style_user = "blue bold bg:0x9A348E";
+      style_root = "bold fg:#f8fafc bg:#b84a32";
+      style_user = "bold fg:#11111b bg:#c9a44a";
       disabled = false;
     };
     hostname = {
       disabled = false;
-      format = "[$ssh_symbol](blue dimmed bold)[$hostname]($style)";
+      format = "[$ssh_symbol$hostname]($style)";
       ssh_only = false;
-      style = "green bold";
+      style = "bold fg:#11111b bg:#c9a44a";
       trim_at = ".";
     };
     jobs = {
       threshold = 1;
       symbol_threshold = 0;
       number_threshold = 2;
-      format = "[$symbol$number]($style) ";
+      format = "[ $symbol$number]($style)";
       symbol = "✦";
-      style = "bold blue";
+      style = "bold fg:#11111b bg:#c9a44a";
       disabled = false;
-    };
-    time = {
-      format = "[$time]($style) ";
-      style = "yellow bold bg:0x33658A";
-      use_12hr = false;
-      disabled = false;
-      utc_time_offset = "local";
-      # time_format = "%R"; # Hour:Minute Format;
-      time_format = "%T"; # Hour:Minute:Seconds Format;
-      time_range = "-";
     };
     git_branch = {
-      format = "[$symbol$branch(:$remote_branch)]($style) ";
-      symbol = " ";
-      style = "bold white bg:0xFCA17D";
-      truncation_length = 9223372036854775807;
-      truncation_symbol = "…";
+      format = "[[ $symbol](fg:#73daca bg:#35577a)[ $branch](fg:#f8fafc bg:#35577a)]($style)";
+      symbol = "";
+      style = "bg:#35577a";
       only_attached = false;
-      always_show_remote = false;
-      ignore_branches = [];
       disabled = false;
     };
     git_commit = {
       commit_hash_length = 7;
-      format = "[($hash$tag)]($style) ";
-      style = "green bold";
+      format = "[[ $hash$tag](fg:#f8fafc bg:#35577a)]($style)";
+      style = "bg:#35577a";
       only_detached = true;
       disabled = false;
       tag_symbol = " 🏷  ";
       tag_disabled = true;
     };
     git_metrics = {
-      added_style = "bold green";
-      deleted_style = "bold red";
+      added_style = "bold fg:#a3d977 bg:#35577a";
+      deleted_style = "bold fg:#ffc2cd bg:#35577a";
       only_nonzero_diffs = true;
-      format = "([+$added]($added_style))([-$deleted]($deleted_style) )";
+      format = "([ +$added]($added_style))([ -$deleted]($deleted_style))";
       disabled = false;
     };
     git_state = {
       am = "AM";
       am_or_rebase = "AM/REBASE";
       bisect = "BISECTING";
-      cherry_pick = "🍒PICKING(bold red)";
+      cherry_pick = "🍒PICKING";
       disabled = false;
-      format = "([$state( $progress_current/$progress_total)]($style)) ";
+      format = "([ $state( $progress_current/$progress_total)]($style))";
       merge = "MERGING";
       rebase = "REBASING";
       revert = "REVERTING";
-      style = "bold yellow";
+      style = "bold fg:#f5d9a0 bg:#35577a";
     };
     git_status = {
       ahead = "🏎💨$count";
@@ -166,20 +196,45 @@
       deleted = "🗑";
       disabled = false;
       diverged = "😵";
-      format = "([$all_status$ahead_behind]($style) )";
+      format = "[[ ($all_status$ahead_behind)](fg:#f8fafc bg:#35577a)]($style)";
       ignore_submodules = false;
       modified = "📝";
       renamed = "👅";
-      staged = "[++($count)](green)";
+      staged = "[++($count)](fg:#a3d977)";
       stashed = "📦";
-      style = "red bold bg:0xFCA17D";
+      style = "bg:#35577a";
       untracked = "🤷";
       up_to_date = "✓";
+    };
+    nodejs = {
+      symbol = "";
+      style = "bg:#d98a4a";
+      format = "[[ $symbol ($version)](fg:#11111b bg:#d98a4a)]($style)";
+    };
+    bun = {
+      symbol = "";
+      style = "bg:#d98a4a";
+      format = "[[ $symbol ($version)](fg:#11111b bg:#d98a4a)]($style)";
+    };
+    rust = {
+      symbol = "";
+      style = "bg:#d98a4a";
+      format = "[[ $symbol ($version)](fg:#11111b bg:#d98a4a)]($style)";
+    };
+    golang = {
+      symbol = "";
+      style = "bg:#d98a4a";
+      format = "[[ $symbol ($version)](fg:#11111b bg:#d98a4a)]($style)";
+    };
+    php = {
+      symbol = "";
+      style = "bg:#d98a4a";
+      format = "[[ $symbol ($version)](fg:#11111b bg:#d98a4a)]($style)";
     };
     sudo = {
       format = "[as $symbol]($style)";
       symbol = "🧙 ";
-      style = "bold blue";
+      style = "bold fg:#f8fafc bg:#b84a32";
       allow_windows = false;
       disabled = true;
     };
