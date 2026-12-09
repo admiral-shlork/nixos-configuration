@@ -1,7 +1,6 @@
 { config, lib, pkgs, ... }:
 
 {
-  programs.bash.enable = true;
   # visit: https://gist.github.com/s-a-c/0e44dc7766922308924812d4c019b109
   # for Starship configuration in Nix
   programs.starship.enable = true;
