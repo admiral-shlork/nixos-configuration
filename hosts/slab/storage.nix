@@ -5,7 +5,6 @@
     initrd = {
       availableKernelModules = [ "ahci" "xhci_pci" "nvme" "usbhid" "usb_storage" "sd_mod" "rtsx_usb_sdmmc" ];
       kernelModules = [ "dm-snapshot" ];
-      systemd.enable = true;
       luks.devices = let
         luks_root_uuid = "99797e14-d02a-4073-b511-b8845fd0cef7";
       in {

@@ -31,7 +31,7 @@
       libreoffice
       pkgsUnstable.lmstudio
       nh
-      nicotine-plus
+      pkgsUnstable.nicotine-plus
       nvidia-container-toolkit
       nvidia-docker
       proton-vpn

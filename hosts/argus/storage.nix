@@ -5,7 +5,6 @@
     initrd = {
       availableKernelModules = [ "ahci" "xhci_pci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
       kernelModules = [ "dm-snapshot" ];
-      systemd.enable = true;
     };
     kernelParams = [ "fbcon=rotate:3"];
     kernelPackages = pkgs.linuxPackages_latest;

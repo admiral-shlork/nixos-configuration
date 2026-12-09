@@ -4,7 +4,6 @@
   boot = {
     initrd = {
       availableKernelModules = [ "sd_mod" "sr_mod" ];
-      systemd.enable = true;
     };
     kernelPackages = pkgs.linuxPackages;
     loader = {

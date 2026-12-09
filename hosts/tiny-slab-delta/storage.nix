@@ -5,7 +5,6 @@
     initrd = {
       availableKernelModules = [ "xhci_pci" "vmd" "nvme" "ahci" "usb_storage" "usbhid" "sd_mod" ];
       kernelModules = [ ];
-      systemd.enable = true;
     };
     kernelModules = [ "kvm-intel" ];
     kernelPackages = pkgs.linuxPackages_latest;
