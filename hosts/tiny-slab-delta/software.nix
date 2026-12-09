@@ -93,7 +93,6 @@
       gnome-contacts
       gnome-maps
       gnome-music
-      gnome-photos
       gnome-software
       gnome-terminal
       gnome-tour
