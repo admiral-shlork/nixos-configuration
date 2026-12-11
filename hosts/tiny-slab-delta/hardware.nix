@@ -6,7 +6,7 @@
     enableRedistributableFirmware = true;
     graphics = {
       enable = true;
-      extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt ];
+      extraPackages = with pkgs; [ vpl-gpu-rt ]; # intel-media-driver 
     };
     bluetooth = {
       enable = true;
@@ -14,7 +14,7 @@
     };
   };
 
-  environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
+  # environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
 
   services = {
     blueman.enable = true;
