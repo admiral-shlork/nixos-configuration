@@ -6,7 +6,7 @@
     enableRedistributableFirmware = true;
     graphics = {
       enable = true;
-      extraPackages = with pkgs; [ vpl-gpu-rt ]; # intel-media-driver 
+      extraPackages = with pkgs; [ ]; # intel-media-driver vpl-gpu-rt
     };
     bluetooth = {
       enable = true;
@@ -24,12 +24,12 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      wireplumber.extraConfig."51-no-suspend" = {
-        "monitor.alsa.rules" = [{
-          matches = [{ "node.name" = "~alsa_output.*"; }];
-          actions.update-props = { "session.suspend-timeout-seconds" = 0; };
-        }];
-      };
+      # wireplumber.extraConfig."51-no-suspend" = {
+      #   "monitor.alsa.rules" = [{
+      #     matches = [{ "node.name" = "~alsa_output.*"; }];
+      #     actions.update-props = { "session.suspend-timeout-seconds" = 0; };
+      #   }];
+      # };
     };
   };
 
