@@ -57,6 +57,7 @@
   environment = {
     systemPackages = with pkgs; [
       brlaser
+      brave-origin
       chromium
       git
       dconf-editor
