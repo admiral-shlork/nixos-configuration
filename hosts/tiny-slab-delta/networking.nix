@@ -7,7 +7,7 @@
     networkmanager.enable = true;
     firewall = {
       allowedTCPPorts = [ 9000 ];
-      allowedUDPPorts = [ ];
+      allowedUDPPorts = [ 1900 ];
       trustedInterfaces = [ ];
     };
   };
